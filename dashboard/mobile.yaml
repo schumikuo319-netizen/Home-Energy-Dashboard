@@ -1,0 +1,67 @@
+# =============================================================================
+# mobile.yaml — 行動裝置儀表板
+# =============================================================================
+# 用途：手機 App 單欄版面，卡片垂直堆疊
+# 建議：減少 picture-elements，改用 gauge + entity
+# =============================================================================
+
+title: Energy — Mobile
+theme: warroom_light
+
+views:
+  - title: 能源
+    path: mobile
+    icon: mdi:cellphone
+    panel: false
+    cards:
+      # 頂部摘要列
+      - type: horizontal-stack
+        cards:
+          - type: entity
+            entity: sensor.solar_power          # TODO: 替換
+            name: 太陽能
+            icon: mdi:solar-power
+          - type: entity
+            entity: sensor.battery_soc          # TODO: 替換
+            name: 電池
+            icon: mdi:battery
+
+      # 主要 gauge 區
+      - type: gauge
+        entity: sensor.home_load_power          # TODO: 替換
+        name: 家庭負載
+        unit: W
+        min: 0
+        max: 15000
+
+      - type: gauge
+        entity: sensor.grid_power               # TODO: 替換
+        name: 電網
+        unit: W
+        min: -5000
+        max: 5000
+
+      # 熱泵摺疊詳情（conditional 範例）
+      - type: conditional
+        conditions:
+          - entity: sensor.heatpump_power       # TODO: 替換
+            state_not: "0"
+        card:
+          type: entity
+          entity: sensor.heatpump_power         # TODO: 替換
+          name: 熱泵運轉中
+          icon: mdi:heat-pump
+
+      # 今日統計（需 template sensor，見 entities/solar.yaml）
+      - type: entity
+        entity: sensor.solar_energy_today       # TODO: 替換
+        name: 今日發電
+        icon: mdi:solar-power-variant
+
+      # 導向完整 War Room（平板 / 桌機）
+      - type: button
+        name: 開啟 War Room 完整版
+        icon: mdi:monitor
+        tap_action:
+          action: navigate
+          navigation_path: /energy-dashboard/home

@@ -1,0 +1,44 @@
+# =============================================================================
+# battery.yaml — 電池 / 儲能相關實體範本
+# =============================================================================
+# 用途：SOC、充放電功率、可用容量
+# 對照：docs/entity_mapping.md → battery.*
+# =============================================================================
+
+template:
+  - sensor:
+      - name: "Battery SOC"
+        unique_id: energy_battery_soc
+        unit_of_measurement: "%"
+        device_class: battery
+        state_class: measurement
+        icon: mdi:battery-high
+        # TODO: 替換為 BMS / 逆變器 SOC entity
+        state: >
+          {{ states('sensor.bms_state_of_charge') | float(0) | round(1) }}
+
+      - name: "Battery Power"
+        unique_id: energy_battery_power
+        unit_of_measurement: "W"
+        device_class: power
+        state_class: measurement
+        icon: mdi:battery-charging
+        # 正=充電，負=放電（若你的 sensor 相反，乘 -1）
+        state: >
+          {% set p = states('sensor.bms_battery_power') | float(0) %}
+          {{ (p * 1000) | round(0) if p | abs < 100 else p | round(0) }}
+
+      - name: "Battery Available Energy"
+        unique_id: energy_battery_available_kwh
+        unit_of_measurement: "kWh"
+        device_class: energy
+        icon: mdi:battery-heart
+        # 可用能量 = 容量 × SOC（需設定 nom_capacity_kwh）
+        state: >
+          {% set cap = 10.0 %}  {# TODO: 改為你的電池容量 kWh #}
+          {% set soc = states('sensor.battery_soc') | float(0) %}
+          {{ (cap * soc / 100) | round(2) }}
+
+# --- 備註 ---
+# - 流向圖箭頭方向可搭配 binary_sensor 或 template 判斷充放電
+# - 夜間模式優先顯示 sensor.battery_soc

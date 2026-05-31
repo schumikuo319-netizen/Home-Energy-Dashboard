@@ -1,0 +1,45 @@
+# =============================================================================
+# heatpump.yaml — 熱泵相關實體範本
+# =============================================================================
+# 用途：熱泵功耗、COP、運轉模式
+# 對照：docs/entity_mapping.md → heatpump.*
+# =============================================================================
+
+template:
+  - sensor:
+      - name: "Heatpump Power"
+        unique_id: energy_heatpump_power
+        unit_of_measurement: "W"
+        device_class: power
+        state_class: measurement
+        icon: mdi:heat-pump
+        # TODO: 替換為智慧插座 / 能源監測 entity
+        state: >
+          {{ states('sensor.heatpump_electric_consumption') | float(0) | round(0) }}
+
+      - name: "Heatpump COP"
+        unique_id: energy_heatpump_cop
+        unit_of_measurement: ""
+        icon: mdi:efficiency
+        # COP = 熱輸出 / 電輸入（需兩個 sensor）
+        state: >
+          {% set thermal = states('sensor.heatpump_thermal_output') | float(0) %}
+          {% set electric = states('sensor.heatpump_power') | float(0) %}
+          {% if electric > 50 %}
+            {{ (thermal / electric) | round(2) }}
+          {% else %}
+            unknown
+          {% endif %}
+
+  - binary_sensor:
+      - name: "Heatpump Running"
+        unique_id: energy_heatpump_running
+        device_class: heat
+        icon: mdi:heat-pump
+        # 功率大於閾值視為運轉中
+        state: >
+          {{ states('sensor.heatpump_power') | float(0) > 200 }}
+
+# --- 備註 ---
+# - mobile.yaml 使用 conditional 在運轉時顯示詳情
+# - 若熱泵與電池同時運作，注意總負載加總邏輯

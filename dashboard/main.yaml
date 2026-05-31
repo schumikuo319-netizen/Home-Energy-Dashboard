@@ -1,0 +1,88 @@
+# =============================================================================
+# main.yaml — 主儀表板
+# =============================================================================
+# 用途：家庭能源 War Room 主畫面，整合概覽卡片與能源流向
+# 部署：Home Assistant → 設定 → 儀表板 → 匯入，或合併至 ui-lovelace.yaml
+# 相依：docs/entity_mapping.md、themes/warroom_*.yaml
+# =============================================================================
+
+title: Home Energy War Room
+# 主題名稱需與 themes/ 中定義的 key 一致
+theme: warroom_dark
+
+# 背景圖（相對於 www/ 或 /local/ 路徑，依 HA 設定調整）
+background: /local/energy-dashboard/backgrounds/warroom-main.jpg
+
+views:
+  # ---------------------------------------------------------------------------
+  # 主視圖：能源總覽
+  # ---------------------------------------------------------------------------
+  - title: 能源總覽
+    path: home
+    icon: mdi:home-lightning-bolt
+    # 行動裝置預設顯示此 view
+    theme: warroom_dark
+    cards:
+      # 頁首：標題與時間
+      - type: markdown
+        content: |
+          ## ⚡ Home Energy Dashboard
+          *即時能源監控 — 詳見 docs/entity_mapping.md*
+
+      # 太陽能即時功率（entity 請對照 entity_mapping.md）
+      - type: gauge
+        entity: sensor.solar_power          # TODO: 替換為你的 entity ID
+        name: 太陽能發電
+        unit: W
+        min: 0
+        max: 10000
+        severity:
+          green: 1000
+          yellow: 500
+          red: 0
+
+      # 電池 SOC
+      - type: gauge
+        entity: sensor.battery_soc          # TODO: 替換
+        name: 電池電量
+        unit: "%"
+        min: 0
+        max: 100
+
+      # 電網進出（正值=買電，負值=賣電，依 invert 設定調整）
+      - type: entity
+        entity: sensor.grid_power           # TODO: 替換
+        name: 電網功率
+        icon: mdi:transmission-tower
+
+      # 熱泵狀態
+      - type: entity
+        entity: sensor.heatpump_power       # TODO: 替換
+        name: 熱泵功耗
+        icon: mdi:heat-pump
+
+      # 嵌入能源流向子儀表板（若使用 panel 或 stack）
+      - type: vertical-stack
+        cards:
+          - type: markdown
+            content: "### 能源流向"
+          # 可改為 !include energy_flow.yaml 中的卡片定義
+          - type: picture-elements
+            image: /local/energy-dashboard/svg/energy-flow-main.svg
+            elements:
+              # 太陽能數值 overlay
+              - type: state-label
+                entity: sensor.solar_power    # TODO: 替換
+                style:
+                  top: 15%
+                  left: 20%
+                  font-size: 14px
+                  color: var(--primary-color)
+
+      # 快速連結：夜間模式 view
+      - type: button
+        name: 夜間模式
+        icon: mdi:weather-night
+        tap_action:
+          action: navigate
+          navigation_path: /energy-dashboard/night

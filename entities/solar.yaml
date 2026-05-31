@@ -1,0 +1,43 @@
+# =============================================================================
+# solar.yaml — 太陽能相關實體範本
+# =============================================================================
+# 用途：template sensor、utility meter 等，合併至 configuration.yaml 或 packages/
+# 對照：docs/entity_mapping.md → solar.*
+# =============================================================================
+
+# --- 方式 A：以 package 形式（推薦） ---
+# homeassistant:
+#   packages:
+#     energy_solar: !include entities/solar.yaml
+
+# --- Template：太陽能功率（若原始 sensor 單位為 kW） ---
+template:
+  - sensor:
+      - name: "Solar Power"
+        unique_id: energy_solar_power
+        unit_of_measurement: "W"
+        device_class: power
+        state_class: measurement
+        icon: mdi:solar-power
+        # TODO: 替換為你的逆變器 / 模組 entity
+        state: >
+          {% set raw = states('sensor.inverter_active_power') %}
+          {% if raw in ['unknown', 'unavailable'] %}
+            0
+          {% else %}
+            {{ (raw | float * 1000) | round(0) }}
+          {% endif %}
+
+      - name: "Solar Energy Today"
+        unique_id: energy_solar_today
+        unit_of_measurement: "kWh"
+        device_class: energy
+        state_class: total_increasing
+        icon: mdi:solar-power-variant
+        # TODO: 替換為今日累計 entity 或 integration
+        state: >
+          {{ states('sensor.inverter_daily_energy') | float(0) | round(2) }}
+
+# --- 備註 ---
+# - 若使用 HA Energy Dashboard 整合，可直接引用 energy 模組產生的 entity
+# - 流向圖使用 sensor.solar_power（見 entity_mapping.md）

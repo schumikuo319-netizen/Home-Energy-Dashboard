@@ -1,0 +1,45 @@
+# =============================================================================
+# warroom_light.yaml — War Room 淺色主題
+# =============================================================================
+# 部署：複製至 /config/themes/ 後重新載入主題
+# 命名：HA 以檔名（不含 .yaml）或檔內第一個 key 作為主題 ID
+# =============================================================================
+
+Warroom Light:
+  # --- 主色調 ---
+  primary-color: "#1565C0"              # 主色：能源藍
+  accent-color: "#FFB300"               # 強調：太陽能金
+  dark-primary-color: "#0D47A1"
+  light-primary-color: "#42A5F5"
+
+  # --- 背景 ---
+  primary-background-color: "#ECEFF1"   # 頁面背景
+  secondary-background-color: "#FFFFFF" # 卡片背景
+  divider-color: "rgba(0, 0, 0, 0.12)"
+
+  # --- 文字 ---
+  primary-text-color: "#212121"
+  secondary-text-color: "#757575"
+  text-primary-color: "#212121"
+
+  # --- 狀態色（能源語意） ---
+  state-icon-active-color: "#43A047"  # 正常 / 發電中
+  state-icon-inactive-color: "#9E9E9E"
+  state-solar-color: "#FFB300"        # 自訂：太陽能（卡片_mod 可引用）
+  state-battery-color: "#66BB6A"      # 自訂：電池
+  state-grid-import-color: "#EF5350"  # 自訂：從電網買電
+  state-grid-export-color: "#26A69A"  # 自訂：售電
+
+  # --- 卡片 ---
+  ha-card-border-radius: "12px"
+  ha-card-box-shadow: "0 2px 8px rgba(0,0,0,0.08)"
+  paper-card-background-color: "#FFFFFF"
+
+  # --- 側邊欄 / 標題列 ---
+  app-header-background-color: "#1565C0"
+  app-header-text-color: "#FFFFFF"
+  sidebar-background-color: "#FAFAFA"
+  sidebar-text-color: "#424242"
+
+  # --- Lovelace ---
+  lovelace-background: var(--primary-background-color)

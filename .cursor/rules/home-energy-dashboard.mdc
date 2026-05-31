@@ -1,0 +1,21 @@
+---
+description: Home Energy Dashboard 專案規則 — 修改前請遵循 AGENTS.md
+globs:
+  - "**/*.yaml"
+  - "**/*.md"
+  - "assets/**"
+  - "dashboard/**"
+  - "entities/**"
+  - "themes/**"
+alwaysApply: true
+---
+
+# Home Energy Dashboard — Cursor Rules
+
+<!-- 本規則指向 AGENTS.md，供 Cursor Agent 自動載入 -->
+
+1. 修改 YAML 前先閱讀 `docs/entity_mapping.md`
+2. entity ID 使用對照表中的 **Dashboard 引用** 欄位
+3. 實驗性改動僅在 `experiments/`，穩定後再移入正式目錄
+4. 所有新增 YAML 檔案頂部需有 `#` 用途註解
+5. 完整規範見專案根目錄 `AGENTS.md`

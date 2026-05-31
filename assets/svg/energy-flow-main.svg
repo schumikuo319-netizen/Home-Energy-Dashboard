@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  energy-flow-main.svg  ýA•Ä,	
+  (dashboard/energy_flow.yaml „ picture-elements •
+  èr/config/www/energy-dashboard/svg/energy-flow-main.svg
+  æW9Hexperiments/svg_flow_v1/, svg_flow_v2/
+-->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-label="Energy flow diagram">
+  <!-- Ìo -->
+  <rect width="800" height="600" fill="#161B22" rx="8"/>
+
+  <!-- *}ýÀÞ -->
+  <circle id="node-solar" cx="400" cy="80" r="48" fill="#FFB300" opacity="0.9"/>
+  <text x="400" y="86" text-anchor="middle" fill="#212121" font-size="14" font-family="sans-serif">Solar</text>
+
+  <!-- û`ÀÞ -->
+  <circle id="node-battery" cx="120" cy="300" r="48" fill="#66BB6A" opacity="0.9"/>
+  <text x="120" y="306" text-anchor="middle" fill="#212121" font-size="14" font-family="sans-serif">Battery</text>
+
+  <!-- û²ÀÞ -->
+  <circle id="node-grid" cx="680" cy="300" r="48" fill="#64B5F6" opacity="0.9"/>
+  <text x="680" y="306" text-anchor="middle" fill="#212121" font-size="14" font-family="sans-serif">Grid</text>
+
+  <!--  	ÀÞ -->
+  <circle id="node-load" cx="400" cy="520" r="48" fill="#ECEFF1" opacity="0.9"/>
+  <text x="400" y="526" text-anchor="middle" fill="#212121" font-size="14" font-family="sans-serif">Load</text>
+
+  <!-- #Ú\Kv2 ï9º6 id „ path ›Õk	 -->
+  <line id="line-solar-load" x1="400" y1="128" x2="400" y2="472" stroke="#FFD54F" stroke-width="4" stroke-dasharray="8 4" opacity="0.6"/>
+  <line id="line-solar-battery" x1="360" y1="110" x2="160" y2="260" stroke="#FFD54F" stroke-width="3" opacity="0.4"/>
+  <line id="line-solar-grid" x1="440" y1="110" x2="640" y2="260" stroke="#FFD54F" stroke-width="3" opacity="0.4"/>
+  <line id="line-battery-load" x1="120" y1="348" x2="360" y2="490" stroke="#56D364" stroke-width="3" opacity="0.4"/>
+  <line id="line-grid-load" x1="680" y1="348" x2="440" y2="490" stroke="#64B5F6" stroke-width="3" opacity="0.4"/>
+
+  <!-- x<1 Lovelace state-label overlay(d SVG gL -->
+</svg>

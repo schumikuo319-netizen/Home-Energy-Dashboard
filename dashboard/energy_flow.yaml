@@ -1,0 +1,88 @@
+# =============================================================================
+# energy_flow.yaml — 能源流向卡片
+# =============================================================================
+# 用途：SVG / picture-elements 呈現太陽能、電池、電網、負載流向
+# 可單獨匯入，或由 main.yaml 以 !include 引用
+# 資源：assets/svg/energy-flow-main.svg
+# =============================================================================
+
+type: vertical-stack
+cards:
+  # --- 流向圖標題 ---
+  - type: markdown
+    content: |
+      ## 能源流向
+      <!-- 動態箭頭方向依 sensor 正負值，進階版見 experiments/svg_flow_v2/ -->
+
+  # --- 主要 SVG 流向圖 ---
+  - type: picture-elements
+    # 部署前將 assets/svg/ 複製至 HA www/energy-dashboard/svg/
+    image: /local/energy-dashboard/svg/energy-flow-main.svg
+    card_mod:
+      style: |
+        ha-card {
+          background: transparent;
+          box-shadow: none;
+        }
+    elements:
+      # 太陽能 (W)
+      - type: state-label
+        entity: sensor.solar_power            # TODO: entity_mapping → solar.power
+        prefix: "☀ "
+        suffix: " W"
+        style:
+          top: 8%
+          left: 50%
+          transform: translate(-50%, 0)
+          font-weight: bold
+          color: "#FFB300"
+
+      # 電池 (W, 負=放電)
+      - type: state-label
+        entity: sensor.battery_power          # TODO: entity_mapping → battery.power
+        prefix: "🔋 "
+        suffix: " W"
+        style:
+          top: 45%
+          left: 15%
+          font-weight: bold
+
+      # 電網 (W)
+      - type: state-label
+        entity: sensor.grid_power             # TODO: entity_mapping → grid.power
+        prefix: "⚡ "
+        suffix: " W"
+        style:
+          top: 45%
+          right: 15%
+          font-weight: bold
+
+      # 家庭負載 (W)
+      - type: state-label
+        entity: sensor.home_load_power        # TODO: entity_mapping → load.power
+        prefix: "🏠 "
+        suffix: " W"
+        style:
+          top: 82%
+          left: 50%
+          transform: translate(-50%, 0)
+          font-weight: bold
+
+  # --- 各子系統迷你 gauge ---
+  - type: horizontal-stack
+    cards:
+      - type: gauge
+        entity: sensor.solar_power            # TODO
+        name: 太陽能
+        min: 0
+        max: 8000
+      - type: gauge
+        entity: sensor.battery_soc            # TODO
+        name: SOC
+        min: 0
+        max: 100
+      - type: gauge
+        entity: sensor.heatpump_power         # TODO
+        name: 熱泵
+        min: 0
+        max: 5000

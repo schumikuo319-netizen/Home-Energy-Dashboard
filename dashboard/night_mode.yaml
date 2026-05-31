@@ -1,0 +1,61 @@
+# =============================================================================
+# night_mode.yaml — 夜間模式儀表板
+# =============================================================================
+# 用途：低亮度、高對比版面，適合夜間壁掛平板
+# 主題：warroom_dark（降低 primary 亮度）
+# =============================================================================
+
+title: Energy — Night Mode
+theme: warroom_dark
+
+views:
+  - title: 夜間
+    path: night
+    icon: mdi:weather-night
+    # 較暗背景，減少 OLED  burn-in
+    background: /local/energy-dashboard/backgrounds/warroom-night.jpg
+    cards:
+      - type: markdown
+        content: |
+          ## 🌙 夜間能源概覽
+          *精簡模式 — 僅顯示關鍵數據*
+
+      # 大數字：電池 SOC（夜間最關心剩餘電量）
+      - type: entity
+        entity: sensor.battery_soc              # TODO: 替換
+        name: 電池
+        icon: mdi:battery-high
+        card_mod:
+          style: |
+            ha-card {
+              font-size: 2rem;
+              text-align: center;
+            }
+
+      # 電網：是否在賣電
+      - type: entity
+        entity: sensor.grid_power               # TODO: 替換
+        name: 電網
+        icon: mdi:transmission-tower
+
+      # 熱泵：夜間 heating 負載
+      - type: entity
+        entity: sensor.heatpump_power           # TODO: 替換
+        name: 熱泵
+        icon: mdi:heat-pump
+
+      # 簡化流向（靜態 SVG，無動畫以省電）
+      - type: picture-entity
+        entity: sensor.home_load_power          # TODO: 替換
+        name: 家庭負載
+        image: /local/energy-dashboard/svg/energy-flow-night.svg
+        show_state: true
+        show_name: true
+
+      # 返回主畫面
+      - type: button
+        name: 返回主畫面
+        icon: mdi:arrow-left
+        tap_action:
+          action: navigate
+          navigation_path: /energy-dashboard/home

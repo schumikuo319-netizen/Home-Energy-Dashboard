@@ -1,0 +1,54 @@
+# =============================================================================
+# grid.yaml — 電網相關實體範本
+# =============================================================================
+# 用途：電網功率、進出方向、今日買賣電量
+# 對照：docs/entity_mapping.md → grid.*
+# =============================================================================
+
+template:
+  - sensor:
+      - name: "Grid Power"
+        unique_id: energy_grid_power
+        unit_of_measurement: "W"
+        device_class: power
+        state_class: measurement
+        icon: mdi:transmission-tower
+        # 正=從電網買電，負=售電（依你的電表定義調整符號）
+        state: >
+          {{ states('sensor.grid_import_export_power') | float(0) | round(0) }}
+
+      - name: "Home Load Power"
+        unique_id: energy_home_load_power
+        unit_of_measurement: "W"
+        device_class: power
+        state_class: measurement
+        icon: mdi:home-lightning-bolt
+        # 能量平衡：負載 ≈ 太陽能 + 電池 + 電網（見下方 template）
+        state: >
+          {% set solar = states('sensor.solar_power') | float(0) %}
+          {% set battery = states('sensor.battery_power') | float(0) %}
+          {% set grid = states('sensor.grid_power') | float(0) %}
+          {{ (solar - battery - grid) | abs | round(0) }}
+        # 註：battery 放電為負時，公式需依你的符號約定調整
+
+      - name: "Grid Import Today"
+        unique_id: energy_grid_import_today
+        unit_of_measurement: "kWh"
+        device_class: energy
+        state_class: total_increasing
+        icon: mdi:transmission-tower-import
+        # TODO: 替換為 utility_meter 或 energy 整合產生的 entity
+        state: >
+          {{ states('sensor.grid_import_daily') | float(0) | round(2) }}
+
+  - binary_sensor:
+      - name: "Grid Exporting"
+        unique_id: energy_grid_exporting
+        icon: mdi:transmission-tower-export
+        # 正在售電
+        state: >
+          {{ states('sensor.grid_power') | float(0) < -50 }}
+
+# --- 備註 ---
+# - 流向圖中 grid 箭頭方向建議用 card_mod 或 SVG animation 綁定 binary_sensor
+# - HA Energy 模組可自動建立 grid 相關 statistics

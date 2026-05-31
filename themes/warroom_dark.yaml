@@ -1,0 +1,48 @@
+# =============================================================================
+# warroom_dark.yaml — War Room 深色主題
+# =============================================================================
+# 用途：主 War Room 畫面、夜間模式預設主題
+# 注意：確保 contrast 符合 WCAG，文字勿過暗
+# =============================================================================
+
+Warroom Dark:
+  # --- 主色調 ---
+  primary-color: "#64B5F6"              # 亮藍（深色底上可讀）
+  accent-color: "#FFD54F"               # 太陽能強調
+  dark-primary-color: "#1976D2"
+  light-primary-color: "#90CAF9"
+
+  # --- 背景 ---
+  primary-background-color: "#0D1117"   # War Room 深灰藍
+  secondary-background-color: "#161B22" # 卡片背景
+  divider-color: "rgba(255, 255, 255, 0.08)"
+
+  # --- 文字 ---
+  primary-text-color: "#E6EDF3"
+  secondary-text-color: "#8B949E"
+  text-primary-color: "#E6EDF3"
+
+  # --- 狀態色 ---
+  state-icon-active-color: "#3FB950"
+  state-icon-inactive-color: "#484F58"
+  state-solar-color: "#FFD54F"
+  state-battery-color: "#56D364"
+  state-grid-import-color: "#F85149"
+  state-grid-export-color: "#39D353"
+
+  # --- 卡片 ---
+  ha-card-border-radius: "12px"
+  ha-card-box-shadow: "0 4px 16px rgba(0,0,0,0.4)"
+  paper-card-background-color: "#161B22"
+
+  # --- 側邊欄 / 標題列 ---
+  app-header-background-color: "#010409"
+  app-header-text-color: "#E6EDF3"
+  sidebar-background-color: "#0D1117"
+  sidebar-text-color: "#C9D1D9"
+
+  # --- Lovelace ---
+  lovelace-background: var(--primary-background-color)
+
+  # --- 深色模式專用：降低發光感 ---
+  mdc-theme-primary: "#64B5F6"

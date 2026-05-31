@@ -1,0 +1,43 @@
+# .gitignore — Home Energy Dashboard
+# 忽略不應進版控的檔案
+
+# --- 作業系統 ---
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# --- 編輯器 / IDE ---
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# --- 機密與環境 ---
+.env
+.env.local
+.env.*.local
+secrets.yaml
+**/secrets.yaml
+
+# --- Home Assistant 執行期產物 ---
+# 若將整個 /config 連結進 repo，請忽略以下
+.storage/
+.homeassistant/
+*.db
+*.db-shm
+*.db-wal
+
+# --- 依賴與建置 ---
+node_modules/
+dist/
+build/
+*.log
+
+# --- 暫存與備份 ---
+*.bak
+*.tmp
+~$*
+
+# --- 大型二進位（可改為 Git LFS） ---
+# docs/screenshots/*.psd
